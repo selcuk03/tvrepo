@@ -104,7 +104,7 @@ class Sinemetrik : MainAPI() {
         val mapper = ObjectMapper()
         val root = mapper.readValue(body, Map::class.java) as Map<String, Any>
         val results = (root["results"] as? List<Map<String, Any>>) ?: return emptyList()
-        val movieResults = results.filter { it["type"]?.toString() == "movie" }.mapNotNull { item ->
+        val movieResults: List<SearchResponse> = results.filter { it["type"]?.toString() == "movie" }.mapNotNull { item ->
             val map = item
             val name = map["name"]?.toString() ?: return@mapNotNull null
             val slug = map["slug"]?.toString() ?: return@mapNotNull null
@@ -116,7 +116,7 @@ class Sinemetrik : MainAPI() {
                 this.year = year
             }
         }
-        val seriesResults = results.filter { it["type"]?.toString() == "tv" }.mapNotNull { item ->
+        val seriesResults: List<SearchResponse> = results.filter { it["type"]?.toString() == "tv" }.mapNotNull { item ->
             val map = item
             val name = map["name"]?.toString() ?: return@mapNotNull null
             val slug = map["slug"]?.toString() ?: return@mapNotNull null
