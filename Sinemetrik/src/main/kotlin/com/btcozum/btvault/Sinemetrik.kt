@@ -104,27 +104,31 @@ class Sinemetrik : MainAPI() {
         val mapper = ObjectMapper()
         val root = mapper.readValue(body, Map::class.java) as Map<String, Any>
         val results = (root["results"] as? List<Map<String, Any>>) ?: return emptyList()
-        return results.mapNotNull { item ->
+        val movieResults = results.filter { it["type"]?.toString() == "movie" }.mapNotNull { item ->
             val map = item
             val name = map["name"]?.toString() ?: return@mapNotNull null
-            val type = map["type"]?.toString() ?: ""
             val slug = map["slug"]?.toString() ?: return@mapNotNull null
-            val href = fixUrlNull("/${if (type == "tv") "dizi" else "film"}/$slug") ?: return@mapNotNull null
+            val href = fixUrlNull("/film/$slug") ?: return@mapNotNull null
             val posterUrl = fixUrlNull(map["poster"]?.toString())
             val year = map["date"]?.toString()?.substringBefore("-")?.toIntOrNull()
-            val isSeries = type == "tv"
-            return@mapNotNull if (isSeries) {
-                newTvSeriesSearchResponse(name, href, TvType.TvSeries) {
-                    this.posterUrl = posterUrl
-                    this.year = year
-                }
-            } else {
-                newMovieSearchResponse(name, href, TvType.Movie) {
-                    this.posterUrl = posterUrl
-                    this.year = year
-                }
+            newMovieSearchResponse(name, href, TvType.Movie) {
+                this.posterUrl = posterUrl
+                this.year = year
             }
         }
+        val seriesResults = results.filter { it["type"]?.toString() == "tv" }.mapNotNull { item ->
+            val map = item
+            val name = map["name"]?.toString() ?: return@mapNotNull null
+            val slug = map["slug"]?.toString() ?: return@mapNotNull null
+            val href = fixUrlNull("/dizi/$slug") ?: return@mapNotNull null
+            val posterUrl = fixUrlNull(map["poster"]?.toString())
+            val year = map["date"]?.toString()?.substringBefore("-")?.toIntOrNull()
+            newTvSeriesSearchResponse(name, href, TvType.TvSeries) {
+                this.posterUrl = posterUrl
+                this.year = year
+            }
+        }
+        return movieResults + seriesResults
     }
 
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
