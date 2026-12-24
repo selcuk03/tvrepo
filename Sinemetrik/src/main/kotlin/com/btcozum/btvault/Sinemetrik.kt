@@ -117,12 +117,12 @@ class Sinemetrik : MainAPI() {
                 newTvSeriesSearchResponse(name, href, TvType.TvSeries) {
                     this.posterUrl = posterUrl
                     this.year = year
-                }
+                } as SearchResponse
             } else {
                 newMovieSearchResponse(name, href, TvType.Movie) {
                     this.posterUrl = posterUrl
                     this.year = year
-                }
+                } as SearchResponse
             }
             response
         }
