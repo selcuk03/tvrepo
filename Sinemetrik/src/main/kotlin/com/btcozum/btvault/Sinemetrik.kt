@@ -113,7 +113,7 @@ class Sinemetrik : MainAPI() {
             val posterUrl = fixUrlNull(map["poster"]?.toString())
             val year = map["date"]?.toString()?.substringBefore("-")?.toIntOrNull()
             val isSeries = type == "tv"
-            return@mapNotNull if (isSeries) {
+            val response: SearchResponse = if (isSeries) {
                 newTvSeriesSearchResponse(name, href, TvType.TvSeries) {
                     this.posterUrl = posterUrl
                     this.year = year
@@ -124,6 +124,7 @@ class Sinemetrik : MainAPI() {
                     this.year = year
                 }
             }
+            response
         }
     }
 
@@ -267,10 +268,10 @@ class Sinemetrik : MainAPI() {
                 source = "Sinemetrik",
                 name = name,
                 url = fullUrl,
-                ExtractorLinkType.Other
+                ExtractorLinkType.M3U8
             ) {
                 this.referer = data
-                this.quality = Qualities.HD1080p.value
+                this.quality = Qualities.Unknown.value
             })
         }
 
