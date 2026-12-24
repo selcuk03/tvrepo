@@ -113,17 +113,17 @@ class Sinemetrik : MainAPI() {
             val posterUrl = fixUrlNull(map["poster"]?.toString())
             val year = map["date"]?.toString()?.substringBefore("-")?.toIntOrNull()
             val isSeries = type == "tv"
-            return@mapNotNull if (isSeries) {
+            return@mapNotNull (if (isSeries) {
                 newTvSeriesSearchResponse(name, href, TvType.TvSeries) {
                     this.posterUrl = posterUrl
                     this.year = year
-                } as SearchResponse
+                }
             } else {
                 newMovieSearchResponse(name, href, TvType.Movie) {
                     this.posterUrl = posterUrl
                     this.year = year
-                } as SearchResponse
-            }
+                }
+            } as SearchResponse)
         }
     }
 
