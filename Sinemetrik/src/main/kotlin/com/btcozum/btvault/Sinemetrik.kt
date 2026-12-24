@@ -105,7 +105,7 @@ class Sinemetrik : MainAPI() {
         val root = mapper.readValue(body, Map::class.java) as Map<String, Any>
         val results = (root["results"] as? List<Map<String, Any>>) ?: return emptyList()
         return results.mapNotNull { item ->
-            val map = item as? Map<*, *> ?: return@mapNotNull null
+            val map = item
             val name = map["name"]?.toString() ?: return@mapNotNull null
             val type = map["type"]?.toString() ?: ""
             val slug = map["slug"]?.toString() ?: return@mapNotNull null
