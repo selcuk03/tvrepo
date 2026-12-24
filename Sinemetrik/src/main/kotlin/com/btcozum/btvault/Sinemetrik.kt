@@ -114,7 +114,7 @@ class Sinemetrik : MainAPI() {
             newMovieSearchResponse(name, href, TvType.Movie) {
                 this.posterUrl = posterUrl
                 this.year = year
-            }
+            } as SearchResponse?
         }
         val seriesResults: List<SearchResponse> = results.filter { it["type"]?.toString() == "tv" }.mapNotNull { item ->
             val map = item
@@ -126,7 +126,7 @@ class Sinemetrik : MainAPI() {
             newTvSeriesSearchResponse(name, href, TvType.TvSeries) {
                 this.posterUrl = posterUrl
                 this.year = year
-            }
+            } as SearchResponse?
         }
         return movieResults + seriesResults
     }
